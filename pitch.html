@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awopo-Ede — Indaba Ideathon 2026 Pitch</title>
+<style>
+:root{
+  --bg:#FAF6EE; --panel:#FFFFFF; --ink:#1E2432; --ink-soft:#5B6472;
+  --line:#E4DCC8; --accent:#B4772A; --accent-soft:#F1E3CC;
+  --untouched:#9AA3AF; --dataset:#D99A34; --benchmark:#3E79A8; --attested:#4C9A63;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Spectral',serif;height:100vh;overflow:hidden}
+.deck{height:100vh;width:100vw;position:relative}
+.slide{display:none;height:100vh;width:100vw;padding:48px clamp(24px,6vw,96px) 96px;flex-direction:column;justify-content:center;max-width:1100px;margin:0 auto}
+.slide.active{display:flex}
+.kicker{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(40px,6vw,72px);margin:0 0 8px;line-height:1.02}
+h2{font-size:clamp(28px,4vw,46px);margin:0 0 12px;line-height:1.1}
+.sub{font-family:system-ui,sans-serif;font-size:clamp(15px,2vw,19px);color:var(--ink-soft);max-width:62ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.5}
+.card strong{display:block;margin-bottom:4px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:system-ui,sans-serif}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%}
+.disclaimer{margin-top:18px;font-family:system-ui,sans-serif;font-size:13px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:70ch}
+a{color:var(--accent)}
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px clamp(24px,6vw,96px);font-family:system-ui,sans-serif;font-size:13px;color:var(--ink-soft);background:linear-gradient(transparent,var(--bg) 40%)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar > div{height:100%;background:var(--accent);width:0%}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+ul.tight{font-family:system-ui,sans-serif;line-height:1.6;font-size:16px;margin:12px 0 0;padding-left:20px}
+.small{font-family:system-ui,sans-serif;font-size:13px;color:var(--ink-soft)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.slide{padding-bottom:120px}}
+@media print{.hud{display:none}.slide{display:flex;height:auto;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 TITLE ~20s -->
+<section class="slide active">
+<div class="kicker">Deep Learning Indaba Ideathon 2026 · Fundamental Research · 3-min pitch</div>
+<h1>Awopo-Ede</h1>
+<div class="sub" style="font-size:clamp(18px,2.4vw,24px);color:var(--ink)">The magnifying glass that looks at language.<br>Centralized African NLP resource &amp; gap-mapping platform.</div>
+<div class="badges">
+<span class="badge"><span class="dot" style="background:var(--untouched)"></span>Untouched</span>
+<span class="badge"><span class="dot" style="background:var(--dataset)"></span>Dataset only</span>
+<span class="badge"><span class="dot" style="background:var(--benchmark)"></span>Benchmark only</span>
+<span class="badge"><span class="dot" style="background:var(--attested)"></span>Attested</span>
+</div>
+<p class="sub" style="margin-top:20px"><strong>Ajiboye Toluwalase</strong> · architecture, technical execution, data pipelines, indexing &nbsp;|&nbsp; <strong>Daniel Adediran</strong> · application strategy, architecture, community feedback<br>
+Live MVP demo: <a href="https://afronlp-atlas.github.io/nlp-cartographer.github.io/" target="_blank">afronlp-atlas.github.io/nlp-cartographer.github.io</a></p>
+</section>
+
+<!-- 2 PROBLEM ~25s -->
+<section class="slide">
+<div class="kicker">1 · Motivation &amp; Impact — the problem</div>
+<h2>We can see what exists. We can't see what's missing.</h2>
+<div class="grid">
+<div class="card"><strong>Fragmentation</strong>Masakhane, Lanfrica, Hugging Face, GitHub, papers — rich work, scattered everywhere. No single view of 2,000+ African languages × tasks.</div>
+<div class="card"><strong>Cost of invisibility</strong>Researchers duplicate effort. Funders back what's visible, not what's needed. Whole languages stay untouched without anyone noticing.</div>
+</div>
+<p class="sub" style="margin-top:16px">Lanfrica catalogs what's built. LinguaMeta describes languages. <strong>Neither shows the gaps.</strong> That's what we map.</p>
+</section>
+
+<!-- 3 IDEA ~25s -->
+<section class="slide">
+<div class="kicker">2 · The idea — language-first sandbox</div>
+<h2>Every language × task gets a status. Gaps become visible.</h2>
+<ul class="tight">
+<li><strong>Language first, not country-caged</strong> — Fulfulde, Swahili, Hausa cross borders. One language → many countries.</li>
+<li><strong>Pointer layer, not a host</strong> — we link out to Hugging Face / GitHub / papers where resources live.</li>
+<li><strong>Search broad, narrow with labels</strong> — “Yoruba speech” → then filter status / task / endangerment / community tags. Map + list, same query.</li>
+</ul>
+<div class="disclaimer"><strong>Presence, not completeness:</strong> “Attested” = at least one dataset / benchmark / model / paper found — never “done”. Dialect, domain &amp; orthography variation mean no single resource covers a language.</div>
+</section>
+
+<!-- 4 HOW IT WORKS + FEASIBILITY ~25s -->
+<section class="slide">
+<div class="kicker">3 · How it works + Feasibility — scoped to ship</div>
+<h2>Proven mechanism first. Scale after.</h2>
+<div class="grid">
+<div class="card"><strong>Now (MVP)</strong>Curated 15–20 languages. Label matrix computed from resource data. Map + list toggle. Manual + Lanfrica-sourced entries. Already live on GitHub Pages.</div>
+<div class="card"><strong>Next</strong>Seed language metadata from Glottolog + LinguaMeta snapshot + <code>low</code> aggregator. Crowd confirm → maintainer approves core labels. Automated HF/GitHub harvester later.</div>
+</div>
+<p class="small" style="margin-top:14px">Lightweight by design: no rehosting, no heavy ingest to prove value. Hardest part — creating resources — is already done by Masakhane &amp; the ecosystem. We make it visible.</p>
+</section>
+
+<!-- 5 ML/AI ~20s -->
+<section class="slide">
+<div class="kicker">4 · ML/AI — NLP for cataloging NLP</div>
+<h2>Three places where ML removes manual work.</h2>
+<ul class="tight">
+<li><strong>1. Auto-classification</strong> — suggest language / task / format from submission metadata.</li>
+<li><strong>2. Semantic dedup</strong> — embeddings match “Yoruba” ≈ “Yorùbá” ≈ “yor” to one canonical label in the typeahead flow.</li>
+<li><strong>3. Semantic search</strong> — “Yoruba speech data” finds STT/TTS even when wording differs.</li>
+</ul>
+<p class="small">Pending-then-promoted community labels: shown existing first, new tag pending until approved or independently reused.</p>
+</section>
+
+<!-- 6 ETHICS ~25s -->
+<section class="slide">
+<div class="kicker">5 · Ethical considerations &amp; Limitations</div>
+<h2>We surface gaps — responsibly.</h2>
+<ul class="tight">
+<li><strong>No language is “done.”</strong> Attested ≠ solved. Map is minimum presence, never a ranking.</li>
+<li><strong>Endangered-language framing:</strong> “untouched + vulnerable” is a call for consent-based, community-led work — not a target list.</li>
+<li><strong>Attribution &amp; sovereignty:</strong> credit creators, respect licences, African-led governance, provenance shown (UNESCO / Glottolog / community).</li>
+<li><strong>Limits:</strong> endangerment from external refs needs refresh; small team → scoped MVP; alignment with Masakhane/Lanfrica takes time.</li>
+</ul>
+</section>
+
+<!-- 7 TEAM + IMPACT / ASK ~20s -->
+<section class="slide">
+<div class="kicker">6 · Team, roles &amp; Impact — why us, what success looks like</div>
+<h2>Small team, community-owned.</h2>
+<div class="grid">
+<div class="card"><strong>Ajiboye Toluwalase</strong>Architecture, technical execution, data pipelines, platform indexing.</div>
+<div class="card"><strong>Daniel Adediran</strong>Strategy, architecture, Indaba alignment, community feedback integration.</div>
+</div>
+<p class="sub" style="margin-top:14px"><strong>Success:</strong> open the map and see at a glance which of ~2,000 languages have nothing — fewer duplicated projects, funding directed to genuine need, a shared reference the community tracks progress against. Complementing Masakhane &amp; Lanfrica, not competing.</p>
+<p class="small">Diversity note: 2-person founding team; diversity grows via community stewards per language/region + open maintainer path — governance deliberately not centralized.</p>
+</section>
+
+</div>
+
+<div class="hud">
+<button class="btn" id="prev">← Prev</button>
+<button class="btn" id="next">Next →</button>
+<div class="bar"><div id="fill"></div></div>
+<button class="btn" id="fs">Fullscreen</button>
+<span id="count">1 / 7</span>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const fill=document.getElementById('fill'), count=document.getElementById('count');
+function show(n){ i=(n+slides.length)%slides.length; slides.forEach((s,k)=>s.classList.toggle('active',k===i)); fill.style.width=((i+1)/slides.length*100)+'%'; count.textContent=(i+1)+' / '+slides.length; }
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)} else if(e.key==='f'){document.documentElement.requestFullscreen?.()}
+});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+show(0);
+</script>
+</body>
+</html>
