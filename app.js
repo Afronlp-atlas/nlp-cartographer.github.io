@@ -2,7 +2,7 @@ const STATUS_META = {
   untouched:{label:'Untouched', color:'var(--untouched)'},
   dataset_only:{label:'Dataset only', color:'var(--dataset)'},
   benchmark_only:{label:'Benchmark only', color:'var(--benchmark)'},
-  covered:{label:'Covered', color:'var(--covered)'},
+  attested:{label:'Attested', color:'var(--attested)'},
 };
 
 let LANGUAGES=[], COUNTRIES=[], TASKS=[], RESOURCES=[], MATRIX=[], COMMUNITY_TAGS=[];
@@ -24,7 +24,7 @@ function buildMatrix(){
         r.labels.primary.task === task && r.labels.primary.language.includes(lang.id)
       );
       let status = 'untouched';
-      if(matches.some(r=>r.labels.primary.status==='covered')) status='covered';
+      if(matches.some(r=>r.labels.primary.status==='attested')) status='attested';
       else if(matches.some(r=>r.labels.primary.status==='benchmark_only')) status='benchmark_only';
       else if(matches.some(r=>r.labels.primary.status==='dataset_only')) status='dataset_only';
       rows.push({lang, task, status, resources: matches});
@@ -188,11 +188,11 @@ function renderMap(){
       }
       
       // 3. Country has active matches. Calculate ratio against the FILTERED rows, not all rows.
-      const covered = countryRows.filter(r => r.status !== 'untouched').length;
-      const ratio = covered / countryRows.length;
+      const attested = countryRows.filter(r => r.status !== 'untouched').length;
+      const ratio = attested / countryRows.length;
       
       let fill = 'var(--untouched)';
-      if(ratio >= 0.6) fill = 'var(--covered)';
+      if(ratio >= 0.6) fill = 'var(--attested)';
       else if(ratio >= 0.25) fill = 'var(--dataset)';
 
       const isSelected = state.country.has(cName);

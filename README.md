@@ -1,6 +1,6 @@
-# NLP-Cartographer
+# Awopo-Ede
 
-NLP-Cartographer is a community-driven, interactive platform for mapping the state of African NLP resources across languages, tasks, and regions. The project is designed to make visible what exists, what is missing, and where attention is most needed in the African NLP ecosystem.
+Awopo-Ede is a community-driven, interactive platform for mapping the state of African NLP resources across languages, tasks, and regions. The project is designed to make visible what exists, what is missing, and where attention is most needed in the African NLP ecosystem.
 
 ## Why this project exists
 
@@ -10,10 +10,10 @@ This leads to a few problems:
 
 - Researchers duplicate effort because they do not know what already exists.
 - Funders and collaborators focus on visible work instead of the most urgent gaps.
-- Language communities cannot easily see which languages are untouched, under-resourced, or well covered.
+- Language communities cannot easily see which languages are untouched, under-resourced, or well attested.
 - The field grows unevenly because the map of progress is fragmented and hard to interpret.
 
-NLP-Cartographer aims to solve that by turning fragmented resources into an explorable, searchable, and structured view of the African NLP landscape.
+Awopo-Ede aims to solve that by turning fragmented resources into an explorable, searchable, and structured view of the African NLP landscape.
 
 ## Project vision
 
@@ -46,7 +46,9 @@ For each language-task pair, the system assigns a status label such as:
 - untouched: no dataset or benchmark exists
 - dataset_only: data exists but no benchmark has been run
 - benchmark_only: benchmark exists without a corresponding native dataset
-- covered: both dataset and benchmark exist
+- attested: at least one dataset, benchmark, model, or paper was found
+
+> **Disclaimer — presence, not completeness:** “Attested” does **not** mean a language is well-resourced or “done.” It means a minimum of one resource was found — e.g. one or two datasets or papers. Languages carry dialect, domain, register, code-switching, and orthography variation that no single resource can cover. Treat this map as minimum visible presence, never as done.
 
 Additional labels allow users to filter and combine results by:
 
@@ -101,6 +103,15 @@ For the first version, the project can focus on proving the core idea:
 
 This should be enough to validate the concept without needing a full, large-scale ingest system from day one.
 
+## Potential data sources
+
+Language metadata should be language-first (languages span borders) and provenance-tracked. Candidates to seed / cross-check against:
+
+- **Glottolog** — language families, Glottocodes, and Agglomerated Endangerment Scale (AES). Actively maintained, CC BY 4.0. <https://glottolog.org> / <https://github.com/glottolog/glottolog-cldf>
+- **LinguaMeta (Google Research)** — unified metadata for ~7,500 languages: codes, names, speakers, scripts, countries, varieties. Note: parent repo `google-research/url-nlp` was archived Oct 2026 (read-only) but data remains accessible, CC BY 4.0. Vendor a snapshot rather than depending on it live. Paper: <https://research.google/pubs/linguameta-unified-metadata-for-thousands-of-languages/> , data: <https://github.com/google-research/url-nlp/tree/main/linguameta>
+- **languages-of-the-world (`low`)** — community Python aggregator merging ISO 639-3 + UN M49 + LinguaMeta + Glottolog + CLDR + CIA Factbook + Wikidata into one object graph (~7,900 languages, 247 countries, endangerment, scripts, per-country speaker counts). Useful as a living alternative to the archived LinguaMeta repo. Code MIT; bundled data keeps upstream licences (SIL, CC BY 4.0, Unicode v3, CC0, public domain). GitHub: <https://github.com/jnehring/languages-of-the-world> , PyPI: `pip install languages-of-the-world` — e.g. `db.languages.get("yor")`, `db.languages.get("swa").countries`, `db.languages.get("kin").endangerment`.
+- **UNESCO + community self-report + research** — for endangerment and variety nuance where global catalogs disagree; community confirmation wins.
+
 ## Tech direction
 
 This repo is currently structured as a static frontend prototype to demonstrate the concept visually. The long-term idea is a lightweight backend and database layer that supports:
@@ -131,7 +142,7 @@ The MVP should remain light and easy to deploy while still proving the core sand
 You can run the site locally with a simple web server:
 
 ```bash
-cd afronlp-atlas.github.io
+cd awopo-ede.github.io
 python -m http.server 8000
 ```
 
@@ -153,10 +164,18 @@ If you want to help:
 - suggest better taxonomy or coverage categories
 - help shape the platform around the real needs of the African NLP community
 
+## Ethical considerations
+
+- **No language is “done”:** an “attested” label records minimum visible presence, not completeness or quality. Avoid using this map to claim a language is solved or well-resourced.
+- **Variation matters:** dialects, domains, registers, code-switching, and orthography choices mean a resource labeled for “Swahili” or “Yoruba” may only cover one variety or domain. Community labels (e.g. `dialect:…`, `domain:news-only`) are the preferred place to record that nuance.
+- **Evidence over status:** where possible, show *what kind* of evidence backs a label — dataset link, paper link, model link, benchmark score — so viewers can judge thin vs. strong presence for themselves.
+- **Representation:** prioritize stewardship and verification by speakers and language communities, especially for vulnerable and endangered languages. Do not infer speaker needs from map colors alone.
+- **Use for prioritization, not ranking:** this map is meant to surface gaps and guide attention and funding toward under-served languages and tasks, not to rank languages or communities.
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Summary
 
-NLP-Cartographer is a community project to make the African NLP landscape visible, searchable, and actionable. It aims to reveal both what exists and what is still missing, so researchers, communities, and funders can work from evidence instead of scattered fragments.
+Awopo-Ede is a community project to make the African NLP landscape visible, searchable, and actionable. It aims to reveal both what exists and what is still missing, so researchers, communities, and funders can work from evidence instead of scattered fragments.
