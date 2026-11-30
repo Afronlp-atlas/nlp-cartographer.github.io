@@ -1,7 +1,7 @@
 :root{
   --bg:#FAF6EE; --panel:#FFFFFF; --ink:#1E2432; --ink-soft:#5B6472;
   --line:#E4DCC8; --accent:#B4772A; --accent-soft:#F1E3CC;
-  --untouched:#9AA3AF; --dataset:#D99A34; --benchmark:#3E79A8; --covered:#4C9A63;
+  --untouched:#9AA3AF; --dataset:#D99A34; --benchmark:#3E79A8; --attested:#4C9A63;
   --shadow: 0 1px 2px rgba(30,36,50,.06), 0 6px 18px rgba(30,36,50,.06);
   --radius: 10px;
 }
@@ -23,6 +23,7 @@ h1,h2,h3{ font-family:'Spectral', Georgia, serif; font-weight:600; margin:0; }
 header{ padding:28px clamp(16px,4vw,48px) 18px; border-bottom:1px solid var(--line); display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 header h1{ font-size:clamp(22px,3vw,30px); }
 header p{ margin:4px 0 0; color:var(--ink-soft); font-size:14px; max-width:52ch; }
+.disclaimer{ font-size:12.5px !important; max-width:60ch !important; background:var(--accent-soft); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin-top:10px !important; }
 .toggle{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; flex-shrink:0; }
 .toggle button{ border:none; background:var(--panel); color:var(--ink-soft); padding:9px 18px; font-family:inherit; font-size:13.5px; cursor:pointer; transition:.15s; }
 .toggle button.active{ background:var(--accent); color:#fff; }

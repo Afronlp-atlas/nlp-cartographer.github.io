@@ -29,7 +29,7 @@
       "name": "MasakhaNER 2.0",
       "labels": {
         "primary": {
-          "status": "covered",
+          "status": "attested",
           "task": "NER",
           "language": ["yor", "hau", "ibo", "swa", "amh", "wol", "twi", "zul"]
         },
@@ -45,7 +45,7 @@
       "name": "AfriSenti",
       "labels": {
         "primary": {
-          "status": "covered",
+          "status": "attested",
           "task": "Sentiment",
           "language": ["yor", "hau", "swa", "amh", "twi"]
         },
@@ -61,7 +61,7 @@
       "name": "MasakhaPOS",
       "labels": {
         "primary": {
-          "status": "covered",
+          "status": "attested",
           "task": "POS",
           "language": ["yor", "hau", "ibo", "swa", "twi"]
         },
@@ -77,7 +77,7 @@
       "name": "MAFAND-MT",
       "labels": {
         "primary": {
-          "status": "covered",
+          "status": "attested",
           "task": "Machine Translation",
           "language": ["yor", "hau", "swa", "amh", "wol", "zul", "xho"]
         },
@@ -108,7 +108,7 @@
       "name": "Common Voice (Swahili)",
       "labels": {
         "primary": {
-          "status": "covered",
+          "status": "attested",
           "task": "Speech-to-Text",
           "language": ["swa"]
         },
