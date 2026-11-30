@@ -132,6 +132,20 @@ Simple rules handle the easy jobs (like reading tags from Hugging Face). Smart c
 2. **Same name, different spelling.** When you start typing, the system suggests the existing match — so “Yoruba”, “Yorùbá” and “yor” all point to the same language instead of splitting into three separate tags.
 3. **Forgiving search.** Search looks at meaning, not just exact words. A broad search like “Yoruba speech data” can still find speech resources even when their titles use different wording, before filters narrow things down.
 
+## Map direction
+
+Resources are free-floating: one resource can cover many languages, and one language can span many countries. So the map never pins a resource to a single dot. It follows a chain:
+
+**resource → languages[] → countries[] → coordinates**
+
+- A resource lists the languages it covers (with hours/share per language where known).
+- Each language lists the countries where it is spoken, with a center coordinate per country (seeded from Glottolog / LinguaMeta / `low`, corrected by community stewards).
+- The map aggregates whatever flows through that chain for the current filters.
+
+Country shading (current demo) stays for familiarity: shade each country by the share of language × task pairs spoken there that are attested. A multilingual resource lights up every country its languages touch.
+
+The goal (option B) is **language dots**: one dot per language at its main coordinate, sized by hours/resources and colored by status. A 1000-hour Yoruba + Hausa corpus then makes two dots glow instead of shading one country. This is truer to language-first mapping and handles cross-border languages like Fulfulde, Swahili, and Hausa without caging them in one country. v1 keeps country shading; the data model already carries `countries[] + coordinates` so dots can land without re-collecting data.
+
 ## Project structure
 
 ```bash
