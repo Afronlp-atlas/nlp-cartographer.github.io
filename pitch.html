@@ -92,13 +92,13 @@ Live MVP demo: <a href="https://afronlp-atlas.github.io/nlp-cartographer.github.
 <!-- 5 ML/AI ~20s -->
 <section class="slide">
 <div class="kicker">4 · ML/AI — NLP for cataloging NLP</div>
-<h2>Three places where ML removes manual work.</h2>
+<h2>Smart help where simple rules fall short.</h2>
 <ul class="tight">
-<li><strong>1. Auto-classification</strong> — suggest language / task / format from submission metadata.</li>
-<li><strong>2. Semantic dedup</strong> — embeddings match “Yoruba” ≈ “Yorùbá” ≈ “yor” to one canonical label in the typeahead flow.</li>
-<li><strong>3. Semantic search</strong> — “Yoruba speech data” finds STT/TTS even when wording differs.</li>
+<li><strong>1. Checking new labels</strong> — when someone adds a tag, the system asks: does this already exist under a different spelling? Does it fit this resource? Easy cases are merged automatically; tricky ones go to a person to review.</li>
+<li><strong>2. Same name, different spelling</strong> — “Yoruba” ≈ “Yorùbá” ≈ “yor” all point to the same language instead of splitting into three.</li>
+<li><strong>3. Forgiving search</strong> — “Yoruba speech data” still finds the right audio resources even when the wording doesn't match exactly.</li>
 </ul>
-<p class="small">Pending-then-promoted community labels: shown existing first, new tag pending until approved or independently reused.</p>
+<p class="small">Simple rules handle the easy jobs (like reading tags). Smart checks handle the messy human part — and every human correction makes the system better.</p>
 </section>
 
 <!-- 6 ETHICS ~25s -->
