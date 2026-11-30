@@ -124,6 +124,14 @@ This repo is currently structured as a static frontend prototype to demonstrate 
 
 The MVP should remain light and easy to deploy while still proving the core sandbox mechanism works.
 
+## How ML/AI is used
+
+Simple rules handle the easy jobs (like reading tags from Hugging Face). Smart checks handle the messy human part — keeping labels clean as many people contribute:
+
+1. **Checking new labels.** When someone adds a tag, the system checks two things: does this tag already exist under a different spelling, and does it fit this resource? Clear matches are merged in automatically. Unclear or risky ones are moved to the top of the review list for a person to look at. A truly new tag stays as “waiting” until it is approved or a second person uses it independently — and every human decision helps the system do better next time.
+2. **Same name, different spelling.** When you start typing, the system suggests the existing match — so “Yoruba”, “Yorùbá” and “yor” all point to the same language instead of splitting into three separate tags.
+3. **Forgiving search.** Search looks at meaning, not just exact words. A broad search like “Yoruba speech data” can still find speech resources even when their titles use different wording, before filters narrow things down.
+
 ## Project structure
 
 ```bash
